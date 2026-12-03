@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152b">
+  <title>Pepin's Tars</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pepin's Tars inicio">🥒 PEPIN'S TARS</a>
+    <div class="wallet"><span>🪙 <b id="coins">250</b></span><span>💎 <b id="gems">5</b></span></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-page="play">🎮 Jugar</button>
+      <button class="nav" data-page="fighters">🤡 Personajes</button>
+      <button class="nav" data-page="creator">🛠️ Creador</button>
+      <button class="nav" data-page="missions">🏆 Misiones</button>
+      <section class="profile">
+        <div class="avatar" id="profileAvatar">🥒</div>
+        <b id="profileName">Pepino Supremo</b>
+        <small>Nivel 1 · 0 trofeos</small>
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="page active" id="page-play">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">¡EL CAOS RECIÉN EMPIEZA!</p>
+            <h1>Entrá a la arena.</h1>
+            <p>Elegí un modo, un mapa y preparate para la batalla.</p>
+          </div>
+          <div class="hero-pepe">🥒</div>
+        </div>
+        <div class="controls-row">
+          <label>Modo de juego
+            <select id="modeSelect"></select>
+          </label>
+          <label>Mapa
+            <select id="mapSelect"></select>
+          </label>
+          <label>Personaje
+            <select id="fighterSelect"></select>
+          </label>
+        </div>
+        <div class="game-card">
+          <div class="game-heading"><div><h2 id="arenaTitle">Barrio Pobre</h2><p>Partida de práctica contra bots</p></div><span class="live">● LISTO</span></div>
+          <canvas id="gameCanvas" width="900" height="520" aria-label="Arena de Pepin's Tars"></canvas>
+          <div class="game-actions">
+            <span>⌨️ WASD mover · 🖱️ Click disparar · Espacio súper</span>
+            <button class="primary" id="startBtn">▶ JUGAR</button>
+          </div>
+          <p class="hint" id="gameStatus">Presioná JUGAR para comenzar. En celular, usá los controles táctiles.</p>
+          <div class="touch-controls">
+            <button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-fighters">
+        <div class="section-title"><div><p class="eyebrow">CONOCÉ A TU EQUIPO</p><h1>Personajes</h1></div></div>
+        <div class="fighter-grid" id="fighterGrid"></div>
+      </section>
+
+      <section class="page" id="page-creator">
+        <p class="eyebrow">CREÁ TU PROPIO MEME</p><h1>Pepin's Creator</h1>
+        <div class="creator-layout">
+          <div class="preview-panel"><div id="creatorPreview">😎</div><h3 id="previewName">Pepin's Personalizado</h3><p>Vista previa</p></div>
+          <form id="creatorForm" class="creator-form">
+            <label>Nombre del personaje<input id="customName" maxlength="20" value="Personalizado" required></label>
+            <label>Género<select id="gender"><option>Masculino</option><option>Femenino</option><option>No binario</option><option>Personalizado</option></select></label>
+            <label>Complexión<select id="build"><option>Medio</option><option>Flaco</option><option>Muy flaco</option><option>Robusto</option><option>Gordo</option><option>Muy gordo</option></select></label>
+            <label>Altura <output id="heightValue">170 cm</output><input id="height" type="range" min="100" max="230" value="170"></label>
+            <label>Color de piel<input id="skinColor" type="color" value="#d99a70"></label>
+            <label>Ojos<select id="eyes"><option>Normales con pupila</option><option>Solo blancos</option><option>Gigantes</option><option>Un solo ojo</option><option>Tres ojos</option></select></label>
+            <label>Color de ojos<input id="eyeColor" type="color" value="#292929"></label>
+            <label>Vello facial<select id="facialHair"><option>Sin vello</option><option>Bigote fino</option><option>Bigote grueso</option><option>Barba completa</option><option>Perilla</option></select></label>
+            <label>Ropa<select id="clothes"><option>Remera y pantalón</option><option>Buzo y bermuda</option><option>Traje elegante</option><option>Ropa deportiva</option><option>Solo calzón</option></select></label>
+            <label>Color de ropa<input id="clothesColor" type="color" value="#6b57d5"></label>
+            <label>Accesorio<select id="accessory"><option>Ninguno</option><option>Gorra</option><option>Anteojos</option><option>Auriculares</option><option>Máscara</option></select></label>
+            <button class="primary" type="submit">💾 Guardar personaje</button>
+            <button type="button" class="secondary" id="exportBtn">Exportar personaje JSON</button>
+            <label class="import-label">Importar personaje JSON<input type="file" id="importFile" accept=".json,application/json"></label>
+          </form>
+        </div>
+        <div class="saved-box"><h2>Mis personajes</h2><div id="savedCharacters">Todavía no guardaste personajes.</div></div>
+      </section>
+
+      <section class="page" id="page-missions">
+        <p class="eyebrow">JUGÁ Y CONSEGUÍ PREMIOS</p><h1>Misiones</h1>
+        <div class="mission"><span>🎯</span><div><b>Entrá a una partida</b><small>Jugá tu primera partida de práctica.</small></div><strong>+50 🪙</strong></div>
+        <div class="mission"><span>🤡</span><div><b>Conocé a los personajes</b><small>Visitá la colección de personajes.</small></div><strong>+25 🪙</strong></div>
+        <p class="hint">Las recompensas se guardan en este navegador. Esta versión es local y no tiene cuentas online.</p>
+      </section>
+    </section>
+  </main>
+  <footer>PEPIN'S TARS · Proyecto fan independiente · Hecho para divertirse</footer>
+  <script src="characters.js"></script>
+  <script src="maps.js"></script>
+  <script src="modes.js"></script>
+  <script src="creator.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
